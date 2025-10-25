@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    tools:context=".LoginActivity">
+
+    <!-- Encabezado -->
+    <LinearLayout
+        android:id="@+id/fgr_Encabezado"
+        android:layout_width="match_parent"
+        android:layout_height="106dp"
+        android:background="#4E3157"
+        android:orientation="vertical" />
+
+    <!-- Contenido desplazable -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#FFFFFF"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="30dp"
+            android:gravity="center_horizontal">
+
+            <!-- Título -->
+            <TextView
+                android:id="@+id/lblLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="25dp"
+                android:text="LOGIN"
+                android:textColor="#4E3157"
+                android:textSize="50sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <!-- Campo: Correo electrónico -->
+            <TextView
+                android:id="@+id/lblCorreo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="25dp"
+                android:text="Correo electrónico"
+                android:textColor="#000000"
+                android:textSize="15sp" />
+
+            <EditText
+                android:id="@+id/txtCorreo"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/dw_contorno_naranja"
+                android:paddingHorizontal="10dp"
+                android:hint="Ej: usuario@correo.com"
+                android:inputType="textEmailAddress" />
+
+            <!-- Campo: Contraseña -->
+            <TextView
+                android:id="@+id/lblContrasena"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Contraseña"
+                android:textColor="#000000"
+                android:textSize="15sp" />
+
+            <EditText
+                android:id="@+id/txtContrasena"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/dw_contorno_naranja"
+                android:paddingHorizontal="10dp"
+                android:hint="Introduce tu contraseña"
+                android:inputType="textPassword" />
+
+            <!-- Botón ingresar -->
+            <Button
+                android:id="@+id/btnIngresar"
+                android:layout_width="267dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="35dp"
+                android:backgroundTint="?android:attr/colorActivatedHighlight"
+                android:backgroundTintMode="@drawable/dw_relleno_naranja"
+                android:gravity="center"
+                android:paddingVertical="10dp"
+                android:text="Ingresar"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                />
+
+
+            <!-- Opciones secundarias -->
+            <TextView
+                android:id="@+id/txtOlvideContrasena"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Olvidé mi contraseña"
+                android:textColor="#0C04F5"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/txtRegistrarme"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Registrarme"
+                android:textColor="#0C04F5"
+                android:textSize="15sp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Pie de página -->
+    <LinearLayout
+        android:id="@+id/fgr_Fondo"
+        android:layout_width="match_parent"
+        android:layout_height="157dp"
+        android:background="#4F3257"
+        android:orientation="vertical" />
+
+</LinearLayout>
