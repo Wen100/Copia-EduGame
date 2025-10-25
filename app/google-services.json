@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "673301563505",
+    "project_id": "edugame-ues",
+    "storage_bucket": "edugame-ues.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:673301563505:android:3a12fc7243a486011173d0",
+        "android_client_info": {
+          "package_name": "com.example.edugameues"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2Lirp2SYfjmOFXyunMPyqBxKGj3OEugs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
