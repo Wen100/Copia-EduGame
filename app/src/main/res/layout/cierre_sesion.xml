@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#FFFFFF"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ScrollView
+        android:id="@+id/rbt92f4t53d8"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="#FFFFFF">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <LinearLayout
+                android:id="@+id/encCerrarSesion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:background="#4E3157"
+                android:paddingTop="17dp"
+                android:paddingBottom="16dp"
+                android:layout_marginBottom="45dp"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/txtCerrarSesion"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:text="Cerrar Sesión"
+                    />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rhclkrfxa4n6"
+                android:layout_width="match_parent"
+                android:layout_height="201dp"
+                android:layout_marginBottom="32dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/imgCierreSesion"
+                    android:layout_width="197dp"
+                    android:layout_height="212dp"
+                    android:scaleType="fitXY"
+                    android:src="@mipmap/ic_launcher" />
+
+            </LinearLayout>
+            <TextView
+                android:id="@+id/lblPreguntaCierre"
+                android:textColor="#000000"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="46dp"
+                android:layout_marginStart="62dp"
+                android:layout_height="wrap_content"
+                android:layout_width="300dp"
+                android:gravity="center"
+                android:text="¿Estás Seguro que \ndeseas Cerrar Sesión?"
+                />
+            <Button
+                android:id="@+id/btnCierreSesion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/dw_relleno_rojo"
+                android:paddingTop="21dp"
+                android:paddingBottom="16dp"
+                android:paddingHorizontal="66dp"
+                android:layout_marginBottom="36dp"
+                android:layout_marginStart="56dp"
+                android:orientation="vertical"
+                    android:textColor="#FFFCFC"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:text="Si, Cerrar Sesion"
+                    />
+
+
+            <Button
+                android:id="@+id/btnCancelarCierre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="126dp"
+                android:layout_marginBottom="86dp"
+                android:background="@drawable/dw_relleno_morado"
+                android:orientation="vertical"
+                android:paddingHorizontal="36dp"
+                android:paddingTop="21dp"
+                android:paddingBottom="16dp"
+                android:text="Cancelar"
+                android:textColor="#FFFCFC"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
