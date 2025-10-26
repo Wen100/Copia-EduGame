@@ -9,7 +9,7 @@
     android:background="#FFFFFF"
     android:clipChildren="false"
     android:clipToPadding="false"
-    tools:context=".LoginActivity">
+    tools:context=".ui.login.LoginActivity">
 
     <!-- Encabezado -->
     <LinearLayout
@@ -63,9 +63,12 @@
                 android:layout_height="40dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/dw_contorno_naranja"
-                android:paddingHorizontal="10dp"
                 android:hint="Ej: usuario@correo.com"
-                android:inputType="textEmailAddress" />
+                android:inputType="textEmailAddress"
+                android:paddingHorizontal="10dp"
+                android:textAlignment="center"
+                android:textColor="#000000"
+                android:textColorHint="#525252" />
 
             <!-- Campo: Contraseña -->
             <TextView
@@ -83,22 +86,25 @@
                 android:layout_height="40dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/dw_contorno_naranja"
-                android:paddingHorizontal="10dp"
                 android:hint="Introduce tu contraseña"
-                android:inputType="textPassword" />
+                android:inputType="textPassword"
+                android:paddingHorizontal="10dp"
+                android:textAlignment="center"
+                android:textColor="#000000" />
 
             <CheckBox
                 android:id="@+id/chkRecordar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Recordar mis datos" />
+                android:text="Recordar mis datos"
+                android:textColor="#000000" />
 
             <!-- Botón ingresar -->
             <Button
                 android:id="@+id/btnIngresar"
                 android:layout_width="267dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="35dp"
+                android:layout_marginTop="15dp"
                 android:background="@drawable/dw_relleno_naranja"
                 android:gravity="center"
                 android:paddingVertical="10dp"

@@ -53,7 +53,12 @@
             android:layout_width="300dp"
             android:layout_height="40dp"
             android:layout_gravity="center"
-            android:background="@drawable/dw_contorno_naranja" />
+            android:background="@drawable/dw_contorno_naranja"
+            android:hint="Ej. José Mendez"
+            android:hyphenationFrequency="normal"
+            android:textAlignment="center"
+            android:textColor="#020202"
+            android:textColorHint="#757474" />
 
         <!-- CORREO -->
         <TextView
@@ -72,7 +77,11 @@
             android:layout_width="300dp"
             android:layout_height="40dp"
             android:layout_gravity="center"
-            android:background="@drawable/dw_contorno_naranja" />
+            android:background="@drawable/dw_contorno_naranja"
+            android:hint="Ej: rr00000@ues.edu.sv"
+            android:textAlignment="center"
+            android:textColor="#000000"
+            android:textColorHint="#717171" />
 
         <!-- CONTRASEÑA -->
         <TextView
@@ -91,7 +100,10 @@
             android:layout_width="300dp"
             android:layout_height="40dp"
             android:layout_gravity="center"
-            android:background="@drawable/dw_contorno_naranja" />
+            android:background="@drawable/dw_contorno_naranja"
+            android:textAlignment="center"
+            android:inputType="textPassword"
+            android:textColor="#000000" />
 
         <!-- CONFIRMAR CONTRASEÑA -->
         <TextView
@@ -110,7 +122,10 @@
             android:layout_width="300dp"
             android:layout_height="40dp"
             android:layout_gravity="center"
-            android:background="@drawable/dw_contorno_naranja" />
+            android:background="@drawable/dw_contorno_naranja"
+            android:textAlignment="center"
+            android:inputType="textPassword"
+            android:textColor="#000000" />
 
         <!-- BOTÓN REGISTRAR -->
         <Button

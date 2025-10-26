@@ -32,6 +32,7 @@ public class UsuarioEntity {
         result.put("nombre", nombre);
         result.put("correo", correo);
         result.put("password", password);
+        result.put("sincronizado", sincronizado);
         return result;
     }
 

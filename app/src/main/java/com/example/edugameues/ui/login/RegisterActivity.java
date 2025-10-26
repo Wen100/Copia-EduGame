@@ -10,7 +10,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.edugameues.R;
 import com.example.edugameues.local.entities.UsuarioEntity;
+import com.example.edugameues.local.utils.NetworkUtil;
 import com.example.edugameues.preferences.SessionManager;
+import com.example.edugameues.remote.FirebaseUsuarioRepository;
 import com.example.edugameues.repository.UsuarioRepository;
 
 public class RegisterActivity extends AppCompatActivity {
@@ -39,6 +41,13 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void registrarUsuario() {
+        NetworkUtil networkUtil = new NetworkUtil();
+
+        if (!networkUtil.conexionInternet(this)) {
+            Toast.makeText(this, "No hay conexión a internet", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         String nombre = txtNombre.getText().toString().trim();
         String correo = txtCorreo.getText().toString().trim();
         String contrasena = txtContrasena.getText().toString();
@@ -50,6 +59,7 @@ public class RegisterActivity extends AppCompatActivity {
             Toast.makeText(this, "Por favor complete todos los campos", Toast.LENGTH_SHORT).show();
             return;
         }
+
         if (nombre.length() < 7) {
             txtNombre.setError("El nombre debe tener al menos 7 caracteres");
             txtNombre.requestFocus();
@@ -63,9 +73,11 @@ public class RegisterActivity extends AppCompatActivity {
             Toast.makeText(this, "Ingrese un correo electrónico válido", Toast.LENGTH_SHORT).show();
             return;
         }
+
         // Al menos una letra y un número
         boolean hasLetter = contrasena.matches(".*[A-Za-z].*");
         boolean hasDigit = contrasena.matches(".*\\d.*");
+
         if (!(hasLetter && hasDigit)) {
             txtContrasena.setError("La contraseña debe ser alfanumérica (letras y números)");
             txtContrasena.requestFocus();
@@ -76,28 +88,28 @@ public class RegisterActivity extends AppCompatActivity {
             txtContrasena.requestFocus();
             return;
         }
+
         if (!contrasena.equals(confContrasena)) {
             Toast.makeText(this, "Las contraseñas no coinciden", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // Revisión si correo ya existe localmente
-        UsuarioEntity existente = usuarioRepository.login(correo, contrasena);
-        if (existente != null) {
-            Toast.makeText(this, "El correo ya está registrado", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        // Creación de entidad
+        FirebaseUsuarioRepository remoteRepo = new FirebaseUsuarioRepository();
         UsuarioEntity nuevoUsuario = new UsuarioEntity(nombre, correo, contrasena);
 
-        // Guardado localmente
-        usuarioRepository.guardarLocal(nuevoUsuario);
+        remoteRepo.subirUsuario(nuevoUsuario, exito -> runOnUiThread(() -> {
+            if (exito) {
+                // Guardado localmente
+                usuarioRepository.guardarLocal(nuevoUsuario);
 
-        // Guardado de sesión
-        sessionManager.saveRememberedCredentials(correo, contrasena);
+                // Sincronización con la nube
+                usuarioRepository.sincronizarPendientes();
 
-        Toast.makeText(this, "Usuario registrado correctamente", Toast.LENGTH_SHORT).show();
-        finish();
+                Toast.makeText(this, "Usuario registrado correctamente", Toast.LENGTH_SHORT).show();
+                finish();
+            } else {
+                Toast.makeText(this, "El correo ya está registrado o hubo un error", Toast.LENGTH_SHORT).show();
+            }
+        }));
     }
 }
