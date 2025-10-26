@@ -45,15 +45,6 @@ public class LoginActivity extends AppCompatActivity {
         usuarioRepository = new UsuarioRepository(this);
         sessionManager = new SessionManager(this);
 
-        //Autocompletar correo y contraseña guardados
-        String savedEmail = sessionManager.getUserEmail();
-        String savedPassword = sessionManager.getUserPassword();
-
-        if (savedEmail != null && savedPassword != null) {
-            txtCorreo.setText(savedEmail);
-            txtContrasena.setText(savedPassword);
-            chkRecordar.setChecked(true);
-        }
         btnIngresar.setOnClickListener(v -> loginUsuario());
         txtRegistrarme.setOnClickListener(v -> abrirRegistro());
         txtOlvideContrasena.setOnClickListener(v -> recuperarContrasena());
