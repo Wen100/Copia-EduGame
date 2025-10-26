@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.edugameues.MainActivity;
 import com.example.edugameues.R;
 import com.example.edugameues.local.entities.UsuarioEntity;
 import com.example.edugameues.preferences.SessionManager;
@@ -66,10 +67,10 @@ public class LoginActivity extends AppCompatActivity {
 
         Toast.makeText(this, "Bienvenido " + usuario.nombre, Toast.LENGTH_SHORT).show();
 
-        /*Abriendo pantalla de home
-        Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
+        //Abriendo pantalla de home
+        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
         startActivity(intent);
-        finish();*/
+        finish();
     }
 
     private void abrirRegistro() {

@@ -8,6 +8,8 @@ import android.widget.ProgressBar;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.edugameues.ui.login.LoginActivity;
+
 public class splashScreen extends AppCompatActivity {
 
     @Override
@@ -36,7 +38,7 @@ public class splashScreen extends AppCompatActivity {
                     handler.postDelayed(this, 150);
                 } else {
                     //Llamado a MainActivity
-                    Intent intent = new Intent(splashScreen.this, MainActivity.class);
+                    Intent intent = new Intent(splashScreen.this, LoginActivity.class);
                     startActivity(intent);
                     finish();
                 }
