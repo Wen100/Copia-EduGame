@@ -45,6 +45,15 @@ public class LoginActivity extends AppCompatActivity {
         usuarioRepository = new UsuarioRepository(this);
         sessionManager = new SessionManager(this);
 
+        //Autocompletar correo y contraseña guardados
+        String savedEmail = sessionManager.getUserEmail();
+        String savedPassword = sessionManager.getUserPassword();
+
+        if (savedEmail != null && savedPassword != null) {
+            txtCorreo.setText(savedEmail);
+            txtContrasena.setText(savedPassword);
+            chkRecordar.setChecked(true);
+        }
         btnIngresar.setOnClickListener(v -> loginUsuario());
         txtRegistrarme.setOnClickListener(v -> abrirRegistro());
         txtOlvideContrasena.setOnClickListener(v -> recuperarContrasena());
@@ -61,6 +70,7 @@ public class LoginActivity extends AppCompatActivity {
         String correo = txtCorreo.getText().toString().trim();
         String contrasena = txtContrasena.getText().toString();
 
+        // Validación de campos
         if (TextUtils.isEmpty(correo) || TextUtils.isEmpty(contrasena)) {
             Toast.makeText(this, "Por favor completa todos los campos", Toast.LENGTH_SHORT).show();
             return;
@@ -84,6 +94,12 @@ public class LoginActivity extends AppCompatActivity {
         if (contrasena.length() < 8) {
             txtContrasena.setError("La contraseña debe tener al menos 8 caracteres");
             return;
+        }
+        // Recordar mis datos, guardar en SharedPreferences
+        if (chkRecordar.isChecked()) {
+            sessionManager.saveRememberedCredentials(usuario.correo, txtContrasena.getText().toString());
+        } else {
+            sessionManager.clearRememberedCredentials();
         }
 
         // Intento de login en Room
