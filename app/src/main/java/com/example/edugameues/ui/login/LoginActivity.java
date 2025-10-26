@@ -96,7 +96,7 @@ public class LoginActivity extends AppCompatActivity {
                 if (exito && user != null) {
                     // Guardar sesión
                     if (chkRecordar.isChecked()) {
-                        sessionManager.saveUserSession(user.correo, user.password);
+                        sessionManager.saveUserSession(user.correo);
                     }
 
                     Toast.makeText(this, "Bienvenido " + user.nombre, Toast.LENGTH_SHORT).show();
