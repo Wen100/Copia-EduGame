@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -13,7 +14,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.edugameues.MainActivity;
 import com.example.edugameues.R;
 import com.example.edugameues.local.entities.UsuarioEntity;
+import com.example.edugameues.local.utils.NetworkUtil;
 import com.example.edugameues.preferences.SessionManager;
+import com.example.edugameues.remote.FirebaseUsuarioRepository;
 import com.example.edugameues.repository.UsuarioRepository;
 
 public class LoginActivity extends AppCompatActivity {
@@ -23,6 +26,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private UsuarioRepository usuarioRepository;
     private SessionManager sessionManager;
+    private CheckBox chkRecordar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +39,7 @@ public class LoginActivity extends AppCompatActivity {
         btnIngresar = findViewById(R.id.btnIngresar);
         txtRegistrarme = findViewById(R.id.txtRegistrarme);
         txtOlvideContrasena = findViewById(R.id.txtOlvideContrasena);
+        chkRecordar = findViewById(R.id.chkRecordar);
 
         // Inicialización de repositorios y session manager
         usuarioRepository = new UsuarioRepository(this);
@@ -46,6 +51,13 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void loginUsuario() {
+        NetworkUtil networkUtil = new NetworkUtil();
+
+        if (!networkUtil.conexionInternet(this)) {
+            Toast.makeText(this, "No hay conexión a internet", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         String correo = txtCorreo.getText().toString().trim();
         String contrasena = txtContrasena.getText().toString();
 
@@ -54,23 +66,52 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // Intento de login en Room
-        UsuarioEntity usuario = usuarioRepository.login(correo, contrasena);
-
-        if (usuario == null) {
-            Toast.makeText(this, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show();
+        // Validación de formato de correo
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+            txtCorreo.setError("Ingrese un correo electrónico válido");
+            Toast.makeText(this, "Ingrese un correo electrónico válido", Toast.LENGTH_SHORT).show();
+            txtCorreo.requestFocus();
             return;
         }
 
-        // Guardado de sesión
-        sessionManager.saveUserSession(usuario.correo, usuario.correo);
+        // Validación de formato alfanumérico
+        if (!contrasena.matches("^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]+$")) {
+            txtContrasena.setError("La contraseña debe ser alfanumérica (letras y números)");
+            return;
+        }
 
-        Toast.makeText(this, "Bienvenido " + usuario.nombre, Toast.LENGTH_SHORT).show();
+        // Validación de longitud de contraseña
+        if (contrasena.length() < 8) {
+            txtContrasena.setError("La contraseña debe tener al menos 8 caracteres");
+            return;
+        }
 
-        //Abriendo pantalla de home
-        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-        startActivity(intent);
-        finish();
+        // Intento de login en Room
+        UsuarioEntity usuario = usuarioRepository.login(correo, contrasena);
+
+        FirebaseUsuarioRepository remoteRepo = new FirebaseUsuarioRepository();
+
+        remoteRepo.loginUsuario(correo, contrasena, (exito, user) -> {
+            runOnUiThread(() -> {
+                if (exito && user != null) {
+                    // Guardar sesión
+                    if (chkRecordar.isChecked()) {
+                        sessionManager.saveUserSession(user.correo, user.password);
+                    }
+
+                    Toast.makeText(this, "Bienvenido " + user.nombre, Toast.LENGTH_SHORT).show();
+
+                    // Sincronizar datos
+                    usuarioRepository.sincronizarPendientes();
+
+                    startActivity(new Intent(this, MainActivity.class));
+                    finish();
+                } else {
+                    Toast.makeText(this, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
+
     }
 
     private void abrirRegistro() {

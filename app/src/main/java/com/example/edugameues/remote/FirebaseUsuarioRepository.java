@@ -6,16 +6,52 @@ import com.google.firebase.firestore.FirebaseFirestore;
 public class FirebaseUsuarioRepository {
 
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
+    public interface LoginCallback {
+        void onResult(boolean success, UsuarioEntity usuario);
+    }
 
     public interface SyncCallBack {
         void onResult(boolean success);
     }
 
+    public void loginUsuario(String correo, String contrasena, LoginCallback callback) {
+        db.collection("usuarios")
+                .whereEqualTo("correo", correo)
+                .whereEqualTo("password", contrasena)
+                .get()
+                .addOnSuccessListener(querySnapshot -> {
+                    if (!querySnapshot.isEmpty()) {
+                        // Usuario encontrado
+                        UsuarioEntity usuario = querySnapshot.getDocuments()
+                                .get(0)
+                                .toObject(UsuarioEntity.class);
+                        usuario.userIdFirebase = querySnapshot.getDocuments().get(0).getId();
+                        callback.onResult(true, usuario);
+                    } else {
+                        // No coincide correo/contraseña
+                        callback.onResult(false, null);
+                    }
+                })
+                .addOnFailureListener(e -> callback.onResult(false, null));
+    }
+
     public void subirUsuario(UsuarioEntity usuario, SyncCallBack callBack) {
         db.collection("usuarios")
-                .document(usuario.correo) // Usamos el correo como ID del documento
-                .set(usuario.toMap())
-                .addOnSuccessListener(aVoid -> callBack.onResult(true))
+                .document(usuario.correo)
+                .get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+                        // Ya existe un usuario con ese correo
+                        callBack.onResult(false);
+                    } else {
+                        // No existe → crear nuevo
+                        db.collection("usuarios")
+                                .document(usuario.correo)
+                                .set(usuario.toMap())
+                                .addOnSuccessListener(aVoid -> callBack.onResult(true))
+                                .addOnFailureListener(e -> callBack.onResult(false));
+                    }
+                })
                 .addOnFailureListener(e -> callBack.onResult(false));
     }
 }
