@@ -59,6 +59,7 @@ public class RegisterActivity extends AppCompatActivity {
             Toast.makeText(this, "Por favor complete todos los campos", Toast.LENGTH_SHORT).show();
             return;
         }
+
         if (nombre.length() < 7) {
             txtNombre.setError("El nombre debe tener al menos 7 caracteres");
             txtNombre.requestFocus();
