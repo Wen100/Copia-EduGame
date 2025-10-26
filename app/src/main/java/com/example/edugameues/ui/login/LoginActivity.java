@@ -61,7 +61,6 @@ public class LoginActivity extends AppCompatActivity {
         String correo = txtCorreo.getText().toString().trim();
         String contrasena = txtContrasena.getText().toString();
 
-        // Validación de campos
         if (TextUtils.isEmpty(correo) || TextUtils.isEmpty(contrasena)) {
             Toast.makeText(this, "Por favor completa todos los campos", Toast.LENGTH_SHORT).show();
             return;
