@@ -50,7 +50,32 @@ public class RegisterActivity extends AppCompatActivity {
             Toast.makeText(this, "Por favor complete todos los campos", Toast.LENGTH_SHORT).show();
             return;
         }
+        if (nombre.length() < 7) {
+            txtNombre.setError("El nombre debe tener al menos 7 caracteres");
+            txtNombre.requestFocus();
+            Toast.makeText(this, "El nombre debe tener al menos 7 caracteres", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+            txtCorreo.setError("Ingrese un correo electrónico válido");
+            txtCorreo.requestFocus();
+            Toast.makeText(this, "Ingrese un correo electrónico válido", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        // Al menos una letra y un número
+        boolean hasLetter = contrasena.matches(".*[A-Za-z].*");
+        boolean hasDigit = contrasena.matches(".*\\d.*");
+        if (!(hasLetter && hasDigit)) {
+            txtContrasena.setError("La contraseña debe ser alfanumérica (letras y números)");
+            txtContrasena.requestFocus();
+            return;
+        }
+        if (contrasena.length() < 8) {
+            txtContrasena.setError("La contraseña debe tener al menos 8 caracteres");
+            txtContrasena.requestFocus();
+            return;
+        }
         if (!contrasena.equals(confContrasena)) {
             Toast.makeText(this, "Las contraseñas no coinciden", Toast.LENGTH_SHORT).show();
             return;
@@ -70,7 +95,7 @@ public class RegisterActivity extends AppCompatActivity {
         usuarioRepository.guardarLocal(nuevoUsuario);
 
         // Guardado de sesión
-        sessionManager.saveUserSession(nuevoUsuario.correo, nuevoUsuario.correo);
+        sessionManager.saveRememberedCredentials(correo, contrasena);
 
         Toast.makeText(this, "Usuario registrado correctamente", Toast.LENGTH_SHORT).show();
         finish();

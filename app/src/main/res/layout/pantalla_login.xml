@@ -87,6 +87,12 @@
                 android:hint="Introduce tu contraseña"
                 android:inputType="textPassword" />
 
+            <CheckBox
+                android:id="@+id/chkRecordar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Recordar mis datos" />
+
             <!-- Botón ingresar -->
             <Button
                 android:id="@+id/btnIngresar"

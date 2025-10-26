@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -23,6 +24,8 @@ public class LoginActivity extends AppCompatActivity {
 
     private UsuarioRepository usuarioRepository;
     private SessionManager sessionManager;
+    private CheckBox chkRecordar;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,11 +38,22 @@ public class LoginActivity extends AppCompatActivity {
         btnIngresar = findViewById(R.id.btnIngresar);
         txtRegistrarme = findViewById(R.id.txtRegistrarme);
         txtOlvideContrasena = findViewById(R.id.txtOlvideContrasena);
+        chkRecordar = findViewById(R.id.chkRecordar);
+
 
         // Inicialización de repositorios y session manager
         usuarioRepository = new UsuarioRepository(this);
         sessionManager = new SessionManager(this);
 
+        //Autocompletar correo y contraseña guardados
+        String savedEmail = sessionManager.getUserEmail();
+        String savedPassword = sessionManager.getUserPassword();
+
+        if (savedEmail != null && savedPassword != null) {
+            txtCorreo.setText(savedEmail);
+            txtContrasena.setText(savedPassword);
+            chkRecordar.setChecked(true);
+        }
         btnIngresar.setOnClickListener(v -> loginUsuario());
         txtRegistrarme.setOnClickListener(v -> abrirRegistro());
         txtOlvideContrasena.setOnClickListener(v -> recuperarContrasena());
@@ -49,11 +63,28 @@ public class LoginActivity extends AppCompatActivity {
         String correo = txtCorreo.getText().toString().trim();
         String contrasena = txtContrasena.getText().toString();
 
+        // Validación de campos
         if (TextUtils.isEmpty(correo) || TextUtils.isEmpty(contrasena)) {
             Toast.makeText(this, "Por favor completa todos los campos", Toast.LENGTH_SHORT).show();
             return;
         }
-
+        // Validación de formato de correo
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+            txtCorreo.setError("Ingrese un correo electrónico válido");
+            Toast.makeText(this, "Ingrese un correo electrónico válido", Toast.LENGTH_SHORT).show();
+            txtCorreo.requestFocus();
+            return;
+        }
+        // Validación de formato alfanumérico
+        if (!contrasena.matches("^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]+$")) {
+            txtContrasena.setError("La contraseña debe ser alfanumérica (letras y números)");
+            return;
+        }
+        // Validación de longitud de contraseña
+        if (contrasena.length() < 8) {
+            txtContrasena.setError("La contraseña debe tener al menos 8 caracteres");
+            return;
+        }
         // Intento de login en Room
         UsuarioEntity usuario = usuarioRepository.login(correo, contrasena);
 
@@ -61,9 +92,13 @@ public class LoginActivity extends AppCompatActivity {
             Toast.makeText(this, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show();
             return;
         }
+        // Recordar mis datos, guardar en SharedPreferences
+        if (chkRecordar.isChecked()) {
+            sessionManager.saveRememberedCredentials(usuario.correo, txtContrasena.getText().toString());
+        } else {
+            sessionManager.clearRememberedCredentials();
+        }
 
-        // Guardado de sesión
-        sessionManager.saveUserSession(usuario.correo, usuario.correo);
 
         Toast.makeText(this, "Bienvenido " + usuario.nombre, Toast.LENGTH_SHORT).show();
 
