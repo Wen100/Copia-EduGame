@@ -8,15 +8,21 @@ import android.widget.ProgressBar;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.edugameues.preferences.SessionManager;
 import com.example.edugameues.ui.login.LoginActivity;
 
 public class splashScreen extends AppCompatActivity {
+
+    private SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         //Se manda a llamar a splash screen para iniciar la app
         setContentView(R.layout.activity_splash_screen);
+
+        sessionManager = new SessionManager(this);
+
         //Activacion de la barra de carga para la animacion
         ProgressBar progressBar = findViewById(R.id.pgbBarraCarga);
         progressBar.setIndeterminate(false);
@@ -37,10 +43,17 @@ public class splashScreen extends AppCompatActivity {
                 if (progress < 100) {
                     handler.postDelayed(this, 150);
                 } else {
-                    //Llamado a MainActivity
-                    Intent intent = new Intent(splashScreen.this, LoginActivity.class);
-                    startActivity(intent);
-                    finish();
+                    if (sessionManager.isLoggedIn()) {
+                        //Llamado a MainActivity
+                        Intent intent = new Intent(splashScreen.this, MainActivity.class);
+                        startActivity(intent);
+                        finish();
+                    } else {
+                        //Llamado a LoginActivity
+                        Intent intent = new Intent(splashScreen.this, LoginActivity.class);
+                        startActivity(intent);
+                        finish();
+                    }
                 }
             }
         }, 150);
