@@ -69,6 +69,9 @@ public class RegisterActivity extends AppCompatActivity {
         // Guardado localmente
         usuarioRepository.guardarLocal(nuevoUsuario);
 
+        // Guardado en la nube
+        usuarioRepository.sincronizarPendientes();
+
         // Guardado de sesión
         sessionManager.saveUserSession(nuevoUsuario.correo, nuevoUsuario.correo);
 

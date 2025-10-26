@@ -13,11 +13,9 @@ public class FirebaseUsuarioRepository {
 
     public void subirUsuario(UsuarioEntity usuario, SyncCallBack callBack) {
         db.collection("usuarios")
-                .add(usuario.toMap())
-                .addOnSuccessListener(document -> {
-                    usuario.userIdFirebase = document.getId();
-                    callBack.onResult(true);
-                })
+                .document(usuario.correo) // Usamos el correo como ID del documento
+                .set(usuario.toMap())
+                .addOnSuccessListener(aVoid -> callBack.onResult(true))
                 .addOnFailureListener(e -> callBack.onResult(false));
     }
 }
