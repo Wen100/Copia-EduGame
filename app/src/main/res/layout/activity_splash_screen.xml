@@ -52,26 +52,23 @@
                     android:layout_marginTop="4dp"
                     android:layout_marginEnd="92dp"
                     android:scaleType="fitXY"
-                    android:src="@drawable/LogoClaro"
+                    android:src="@drawable/logo_claro"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-            <LinearLayout
-                android:id="@+id/imgContornoBarra"
+            <ProgressBar
+                android:id="@+id/pgbBarraCarga"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/dwbarracarga2"
-                android:layout_marginBottom="42dp"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_centerVertical="true"
+                android:max="100"
+                android:progress="20"
+                android:secondaryProgress="40"
                 android:layout_marginHorizontal="35dp"
-                android:orientation="vertical">
-                <LinearLayout
-                    android:id="@+id/imgbarraCarga"
-                    android:layout_width="215dp"
-                    android:layout_height="25dp"
-                    android:background="@drawable/dwbarracarga1"
-                    android:orientation="vertical">
-                </LinearLayout>
-            </LinearLayout>
+                android:orientation="vertical"
+                android:progressDrawable="@drawable/dwbarracarga"/>
+
             <LinearLayout
                 android:id="@+id/ru4gkzd1cjp"
                 android:layout_width="match_parent"
