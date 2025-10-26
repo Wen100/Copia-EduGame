@@ -66,13 +66,6 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        if (nombre.length() < 7) {
-            txtNombre.setError("El nombre debe tener al menos 7 caracteres");
-            txtNombre.requestFocus();
-            Toast.makeText(this, "El nombre debe tener al menos 7 caracteres", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
         if (!android.util.Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
             txtCorreo.setError("Ingrese un correo electrónico válido");
             txtCorreo.requestFocus();
