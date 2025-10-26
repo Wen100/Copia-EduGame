@@ -86,12 +86,6 @@ public class LoginActivity extends AppCompatActivity {
             txtContrasena.setError("La contraseña debe tener al menos 8 caracteres");
             return;
         }
-        // Recordar mis datos, guardar en SharedPreferences
-        if (chkRecordar.isChecked()) {
-            sessionManager.saveRememberedCredentials(usuario.correo, txtContrasena.getText().toString());
-        } else {
-            sessionManager.clearRememberedCredentials();
-        }
 
         // Intento de login en Room
         UsuarioEntity usuario = usuarioRepository.login(correo, contrasena);
