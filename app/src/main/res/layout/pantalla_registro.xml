@@ -102,6 +102,7 @@
             android:layout_gravity="center"
             android:background="@drawable/dw_contorno_naranja"
             android:textAlignment="center"
+            android:inputType="textPassword"
             android:textColor="#000000" />
 
         <!-- CONFIRMAR CONTRASEÑA -->
@@ -123,6 +124,7 @@
             android:layout_gravity="center"
             android:background="@drawable/dw_contorno_naranja"
             android:textAlignment="center"
+            android:inputType="textPassword"
             android:textColor="#000000" />
 
         <!-- BOTÓN REGISTRAR -->
