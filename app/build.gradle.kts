@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "com.example.edugameues"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.edugameues"
