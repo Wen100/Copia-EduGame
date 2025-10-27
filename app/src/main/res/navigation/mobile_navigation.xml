@@ -22,4 +22,10 @@
         android:name="com.example.edugameues.ui.slideshow.SlideshowFragment"
         android:label="@string/menu_slideshow"
         tools:layout="@layout/fragment_slideshow" />
+    <fragment
+        android:id="@+id/nav_ubicacion_oficinas"
+        android:name="com.example.edugameues.ui.oficinas.UbicacionOficinasFragment"
+        android:label="Ubicación de Oficinas"
+        tools:layout="@layout/fragment_ubicacion_oficinas" />
+
 </navigation>
