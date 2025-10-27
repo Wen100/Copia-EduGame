@@ -13,30 +13,80 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:background="#FFFFFF">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:textAlignment="center">
+
             <LinearLayout
                 android:id="@+id/encBienvenido"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:background="#4E3157"
-                android:paddingTop="18dp"
-                android:paddingBottom="13dp"
                 android:layout_marginBottom="75dp"
-                android:orientation="vertical">
+                android:background="#4E3157"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="18dp"
+                android:paddingBottom="13dp">
+
                 <TextView
                     android:id="@+id/lblBienvenido"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="¡BIENVENIDO!"
                     android:textColor="#FFFFFF"
                     android:textSize="24sp"
-                    android:textStyle="bold"
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"
-                    android:text="¡BIENVENIDO!"
-                    />
+                    android:textStyle="bold" />
+
             </LinearLayout>
+
+            <ImageView
+                android:id="@+id/imgLogo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="60dp"
+                android:layout_marginEnd="5dp"
+                android:scaleType="center"
+                android:src="@drawable/logo_limpio" />
+
+            <TextView
+                android:id="@+id/lblBienvenido2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-light"
+                android:text="Bienvenido a"
+                android:textAlignment="center"
+                android:textColor="#4E3157"
+                android:textDirection="firstStrong"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/lblBienvenido3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:text="EduGame"
+                android:textAlignment="center"
+                android:textColor="#4E3157"
+                android:textDirection="firstStrong"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/lblBienvenido4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:text="UES"
+                android:textAlignment="center"
+                android:textColor="#4E3157"
+                android:textDirection="firstStrong"
+                android:textSize="34sp"
+                android:textStyle="bold" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/rzgjj5bvjjvj"
@@ -45,46 +95,37 @@
                 android:layout_marginBottom="32dp"
                 android:gravity="end">
 
-                <ImageView
-                    android:id="@+id/imgLogo"
-                    android:layout_width="227dp"
-                    android:layout_height="273dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginEnd="92dp"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/logo_claro"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
             <ProgressBar
                 android:id="@+id/pgbBarraCarga"
+                style="@android:style/Widget.ProgressBar.Horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@android:style/Widget.ProgressBar.Horizontal"
                 android:layout_centerVertical="true"
-                android:max="100"
-                android:progress="20"
-                android:secondaryProgress="40"
                 android:layout_marginHorizontal="35dp"
+                android:max="100"
                 android:orientation="vertical"
-                android:progressDrawable="@drawable/dwbarracarga"/>
+                android:progress="20"
+                android:progressDrawable="@drawable/dwbarracarga"
+                android:secondaryProgress="40" />
 
             <LinearLayout
                 android:id="@+id/ru4gkzd1cjp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
                 android:layout_marginBottom="117dp"
+                android:gravity="center_horizontal"
                 android:orientation="vertical">
+
                 <TextView
                     android:id="@+id/lblCargando"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cargando...."
                     android:textColor="#4E3157"
                     android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"
-                    android:text="Cargando...."
-                    />
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

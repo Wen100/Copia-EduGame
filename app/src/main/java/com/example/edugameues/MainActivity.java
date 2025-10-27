@@ -6,8 +6,7 @@ import android.view.Menu;
 import android.content.Intent;
 import android.view.MenuItem;
 import androidx.annotation.NonNull;
-
-import com.example.edugameues.ui.login.CerrarSesionActivity;
+import com.example.edugameues.ui.login.*;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
 
@@ -63,6 +62,13 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
+        //Ir a perfil
+        if (id == R.id.nav_home) {
+            // Ir a la pantalla de perfil
+            Intent intent = new Intent(MainActivity.this, PerfilActivity.class);
+            startActivity(intent);
+            return true;
+        }
 
         if (id == R.id.action_cerrar_sesion) {
             // Ir a la pantalla de cerrar sesión

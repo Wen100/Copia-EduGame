@@ -41,7 +41,7 @@ public class splashScreen extends AppCompatActivity {
                 progressBar.setProgress(progress);
                 //Control de la velocidad de la animacion
                 if (progress < 100) {
-                    handler.postDelayed(this, 150);
+                    handler.postDelayed(this, 50);
                 } else {
                     if (sessionManager.isLoggedIn()) {
                         //Llamado a MainActivity
@@ -56,7 +56,7 @@ public class splashScreen extends AppCompatActivity {
                     }
                 }
             }
-        }, 150);
+        }, 50);
     }
 
 }
