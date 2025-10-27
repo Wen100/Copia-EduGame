@@ -95,9 +95,9 @@ public class LoginActivity extends AppCompatActivity {
             runOnUiThread(() -> {
                 if (exito && user != null) {
                     // Guardar sesión
-                    if (chkRecordar.isChecked()) {
-                        sessionManager.saveUserSession(user.correo);
-                    }
+                    sessionManager.saveUserSession(user.correo, chkRecordar.isChecked());
+                    usuarioRepository.guardarLocal(user);
+
 
                     Toast.makeText(this, "Bienvenido " + user.nombre, Toast.LENGTH_SHORT).show();
 

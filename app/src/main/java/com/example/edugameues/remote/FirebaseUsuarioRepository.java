@@ -3,6 +3,8 @@ package com.example.edugameues.remote;
 import com.example.edugameues.local.entities.UsuarioEntity;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.function.Consumer;
+
 public class FirebaseUsuarioRepository {
 
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -55,11 +57,19 @@ public class FirebaseUsuarioRepository {
                 .addOnFailureListener(e -> callBack.onResult(false));
     }
 
-    public void eliminarUsuario(String correo, SyncCallBack callBack) {
+    public void actualizarUsuario(UsuarioEntity usuario, Runnable onSuccess, Consumer<Exception> onError) {
         db.collection("usuarios")
-                .document(correo)
+                .document(usuario.correo)
+                .set(usuario)
+                .addOnSuccessListener(aVoid -> onSuccess.run())
+                .addOnFailureListener(onError::accept);
+    }
+
+    public void eliminarUsuario(UsuarioEntity usuario, Runnable onSuccess, Consumer<Exception> onError) {
+        db.collection("usuarios")
+                .document(usuario.correo)
                 .delete()
-                .addOnSuccessListener(aVoid -> callBack.onResult(true))
-                .addOnFailureListener(e -> callBack.onResult(false));
+                .addOnSuccessListener(aVoid -> onSuccess.run())
+                .addOnFailureListener(onError::accept);
     }
 }
