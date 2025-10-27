@@ -17,7 +17,8 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:clickable="true">
 
             <LinearLayout
                 android:id="@+id/encPerfil"
@@ -28,9 +29,9 @@
                 android:paddingHorizontal="5dp"
                 android:paddingTop="7dp"
                 android:paddingBottom="11dp"
+                tools:ignore="MissingConstraints"
                 tools:layout_editor_absoluteX="1dp"
-                tools:layout_editor_absoluteY="-1dp"
-                tools:ignore="MissingConstraints">
+                tools:layout_editor_absoluteY="-1dp">
 
                 <LinearLayout
                     android:id="@+id/rnmqard2op2c"
@@ -72,9 +73,23 @@
                 android:layout_height="160dp"
                 android:scaleType="fitXY"
                 android:src="@drawable/imagen_usuario"
+                tools:ignore="MissingConstraints"
                 tools:layout_editor_absoluteX="117dp"
-                tools:layout_editor_absoluteY="63dp"
-                tools:ignore="MissingConstraints" />
+                tools:layout_editor_absoluteY="63dp" />
+
+            <ImageView
+                android:id="@+id/btnEditarPerfil"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginTop="128dp"
+                android:background="@drawable/dw_icono_editar"
+                android:clickable="true"
+                android:contentDescription="Editar perfil"
+                android:focusable="true"
+                android:padding="6dp"
+                android:src="@drawable/lapiz"
+                app:layout_constraintEnd_toEndOf="@+id/imgPerfil"
+                app:layout_constraintTop_toTopOf="@+id/imgPerfil" />
 
             <LinearLayout
                 android:id="@+id/lytEstadisticasPerfil"
@@ -82,9 +97,9 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:paddingHorizontal="16dp"
+                tools:ignore="MissingConstraints"
                 tools:layout_editor_absoluteX="0dp"
-                tools:layout_editor_absoluteY="359dp"
-                tools:ignore="MissingConstraints">
+                tools:layout_editor_absoluteY="359dp">
 
                 <LinearLayout
                     android:id="@+id/mrgLogros"
@@ -184,9 +199,9 @@
                 android:textColor="#4F3257"
                 android:textSize="15sp"
                 android:textStyle="bold"
+                tools:ignore="MissingConstraints"
                 tools:layout_editor_absoluteX="140dp"
-                tools:layout_editor_absoluteY="545dp"
-                tools:ignore="MissingConstraints" />
+                tools:layout_editor_absoluteY="545dp" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/fndQuizz"
@@ -197,9 +212,9 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingVertical="10dp"
+                tools:ignore="MissingConstraints"
                 tools:layout_editor_absoluteX="18dp"
-                tools:layout_editor_absoluteY="593dp"
-                tools:ignore="MissingConstraints">
+                tools:layout_editor_absoluteY="593dp">
 
                 <ImageView
                     android:id="@+id/imgQuizz"
@@ -244,9 +259,9 @@
                 android:textColor="#FFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold"
+                tools:ignore="MissingConstraints"
                 tools:layout_editor_absoluteX="25dp"
-                tools:layout_editor_absoluteY="300dp"
-                tools:ignore="MissingConstraints" />
+                tools:layout_editor_absoluteY="300dp" />
 
             <TextView
                 android:id="@+id/btnNombre"
@@ -259,9 +274,9 @@
                 android:textColor="#FFFFFF"
                 android:textSize="18sp"
                 android:textStyle="bold"
+                tools:ignore="MissingConstraints"
                 tools:layout_editor_absoluteX="123dp"
-                tools:layout_editor_absoluteY="242dp"
-                tools:ignore="MissingConstraints" />
+                tools:layout_editor_absoluteY="242dp" />
 
             <Button
                 android:id="@+id/btnEliminarCuenta"
@@ -274,9 +289,9 @@
                 android:textColor="#FFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold"
+                tools:ignore="MissingConstraints"
                 tools:layout_editor_absoluteX="225dp"
-                tools:layout_editor_absoluteY="300dp"
-                tools:ignore="MissingConstraints" />
+                tools:layout_editor_absoluteY="300dp" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
