@@ -26,4 +26,10 @@ public interface UsuarioDao {
 
     @Query("DELETE FROM usuarios")
     void deleteAll();
+
+    @Query("SELECT * FROM usuarios WHERE correo = :correo LIMIT 1")
+    UsuarioEntity obtenerPorCorreo(String correo);
+
+    @Delete
+    void eliminar(UsuarioEntity usuario);
 }
