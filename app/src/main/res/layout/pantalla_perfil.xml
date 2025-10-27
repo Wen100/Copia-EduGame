@@ -206,7 +206,7 @@
                     android:layout_width="40dp"
                     android:layout_height="42dp"
                     android:scaleType="fitXY"
-                    android:src="@mipmap/ic_launcher"
+                    android:src="@drawable/estrella"
                     tools:layout_editor_absoluteX="7dp"
                     tools:layout_editor_absoluteY="5dp" />
 
@@ -249,7 +249,7 @@
                 tools:ignore="MissingConstraints" />
 
             <TextView
-                android:id="@+id/btnNombre2"
+                android:id="@+id/btnNombre"
                 android:layout_width="167dp"
                 android:layout_height="49dp"
                 android:layout_weight="1"
