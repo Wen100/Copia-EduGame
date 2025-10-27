@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="#FFFFFF"
-    android:orientation="vertical"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/purple_200"
+    android:orientation="vertical">
 
     <ScrollView
         android:id="@+id/rwfc2b0lqziq"
@@ -16,30 +15,23 @@
         android:background="#FFFFFF"
         android:fillViewport="true">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal">
+            android:clickable="true">
 
             <LinearLayout
                 android:id="@+id/encPerfil"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="15dp"
                 android:background="#4E3157"
                 android:orientation="vertical"
                 android:paddingHorizontal="5dp"
                 android:paddingTop="7dp"
-                android:paddingBottom="11dp">
-
-                <LinearLayout
-                    android:id="@+id/rpjhy0kmc4zm"
-                    android:layout_width="38dp"
-                    android:layout_height="10dp"
-                    android:layout_marginBottom="1dp"
-                    android:background="@drawable/dw_relleno_blanco"
-                    android:orientation="horizontal" />
+                android:paddingBottom="11dp"
+                tools:ignore="MissingConstraints"
+                tools:layout_editor_absoluteX="1dp"
+                tools:layout_editor_absoluteY="-1dp">
 
                 <LinearLayout
                     android:id="@+id/rnmqard2op2c"
@@ -51,23 +43,7 @@
                         android:id="@+id/rkitq2yr988"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <LinearLayout
-                            android:id="@+id/rh6kvvoi7vr6"
-                            android:layout_width="38dp"
-                            android:layout_height="10dp"
-                            android:layout_marginBottom="2dp"
-                            android:background="@drawable/dw_relleno_blanco"
-                            android:orientation="horizontal" />
-
-                        <LinearLayout
-                            android:id="@+id/r47fobl6smb4"
-                            android:layout_width="38dp"
-                            android:layout_height="10dp"
-                            android:background="@drawable/dw_relleno_blanco"
-                            android:orientation="horizontal" />
-                    </LinearLayout>
+                        android:orientation="vertical" />
 
                     <View
                         android:layout_width="0dp"
@@ -88,69 +64,62 @@
                         android:layout_height="0dp"
                         android:layout_weight="1" />
 
-                    <LinearLayout
-                        android:id="@+id/r4rvkmki6bj2"
-                        android:layout_width="38dp"
-                        android:layout_height="22dp"
-                        android:orientation="horizontal" />
                 </LinearLayout>
             </LinearLayout>
 
             <ImageView
                 android:id="@+id/imgPerfil"
-                android:layout_width="178dp"
-                android:layout_height="181dp"
-                android:layout_marginBottom="25dp"
-                android:src="@mipmap/ic_launcher"
-                android:scaleType="fitXY" />
+                android:layout_width="168dp"
+                android:layout_height="160dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/imagen_usuario"
+                tools:ignore="MissingConstraints"
+                tools:layout_editor_absoluteX="117dp"
+                tools:layout_editor_absoluteY="63dp" />
 
-            <LinearLayout
-                android:id="@+id/txtNombre"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/dw_relleno_morado"
-                android:paddingTop="12dp"
-                android:paddingBottom="10dp"
-                android:paddingHorizontal="65dp"
-                android:layout_marginBottom="40dp">
-
-                <TextView
-                    android:id="@+id/lblNombre"
-                    android:textColor="#FFFCFC"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Nombre" />
-            </LinearLayout>
+            <ImageView
+                android:id="@+id/btnEditarPerfil"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginTop="128dp"
+                android:background="@drawable/dw_icono_editar"
+                android:clickable="true"
+                android:contentDescription="Editar perfil"
+                android:focusable="true"
+                android:padding="6dp"
+                android:src="@drawable/lapiz"
+                app:layout_constraintEnd_toEndOf="@+id/imgPerfil"
+                app:layout_constraintTop_toTopOf="@+id/imgPerfil" />
 
             <LinearLayout
                 android:id="@+id/lytEstadisticasPerfil"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="23dp"
+                android:orientation="horizontal"
                 android:paddingHorizontal="16dp"
-                android:orientation="horizontal">
+                tools:ignore="MissingConstraints"
+                tools:layout_editor_absoluteX="0dp"
+                tools:layout_editor_absoluteY="359dp">
 
                 <LinearLayout
                     android:id="@+id/mrgLogros"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center_horizontal"
-                    android:background="@drawable/dw_contorno_naranja"
-                    android:paddingVertical="35dp"
                     android:layout_marginEnd="10dp"
-                    android:orientation="vertical">
+                    android:layout_weight="1"
+                    android:background="@drawable/dw_contorno_naranja"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingVertical="35dp">
 
                     <TextView
                         android:id="@+id/txtCantidadLogros"
-                        android:textColor="#FA903A"
-                        android:textSize="48sp"
-                        android:layout_marginBottom="10dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="3" />
+                        android:layout_marginBottom="10dp"
+                        android:text="3"
+                        android:textColor="#FA903A"
+                        android:textSize="48sp" />
 
                     <TextView
                         android:id="@+id/lblLogros"
@@ -224,45 +193,107 @@
 
             <TextView
                 android:id="@+id/rmojxxraozl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Quizzes finalizados"
                 android:textColor="#4F3257"
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="21dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:text="Quizzes finalizados" />
+                tools:ignore="MissingConstraints"
+                tools:layout_editor_absoluteX="140dp"
+                tools:layout_editor_absoluteY="545dp" />
 
-            <LinearLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/fndQuizz"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:background="@drawable/dw_relleno_morado"
-                android:paddingVertical="10dp"
-                android:layout_marginBottom="19dp"
+                android:layout_width="377dp"
+                android:layout_height="68dp"
                 android:layout_marginHorizontal="16dp"
-                android:orientation="horizontal">
+                android:background="@drawable/dw_relleno_morado"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="10dp"
+                tools:ignore="MissingConstraints"
+                tools:layout_editor_absoluteX="18dp"
+                tools:layout_editor_absoluteY="593dp">
 
                 <ImageView
                     android:id="@+id/imgQuizz"
-                    android:layout_width="46dp"
-                    android:layout_height="46dp"
-                    android:layout_marginEnd="16dp"
-                    android:src="@mipmap/ic_launcher"
-                    android:scaleType="fitXY" />
+                    android:layout_width="40dp"
+                    android:layout_height="42dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/estrella"
+                    tools:layout_editor_absoluteX="7dp"
+                    tools:layout_editor_absoluteY="5dp" />
 
                 <TextView
                     android:id="@+id/txtQuizz"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Desarrollo de Aplicaciones Moviles"
                     android:textColor="#FFFCFC"
                     android:textSize="20sp"
                     android:textStyle="bold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Quiz 1" />
-            </LinearLayout>
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    tools:layout_editor_absoluteX="58dp" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-        </LinearLayout>
+            <LinearLayout
+                android:id="@+id/lytBotonesPerfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                tools:ignore="MissingConstraints"></LinearLayout>
+
+            <Button
+                android:id="@+id/btnSincronizar"
+                android:layout_width="167dp"
+                android:layout_height="49dp"
+                android:layout_weight="1"
+                android:backgroundTint="#4F3257"
+                android:backgroundTintMode="src_in"
+                android:gravity="center"
+                android:text="Sincronizar datos"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:ignore="MissingConstraints"
+                tools:layout_editor_absoluteX="25dp"
+                tools:layout_editor_absoluteY="300dp" />
+
+            <TextView
+                android:id="@+id/btnNombre"
+                android:layout_width="167dp"
+                android:layout_height="49dp"
+                android:layout_weight="1"
+                android:background="@drawable/dw_relleno_morado"
+                android:gravity="center"
+                android:text="Nombre"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:ignore="MissingConstraints"
+                tools:layout_editor_absoluteX="123dp"
+                tools:layout_editor_absoluteY="242dp" />
+
+            <Button
+                android:id="@+id/btnEliminarCuenta"
+                android:layout_width="170dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:backgroundTint="#FB3B3B"
+                android:gravity="center"
+                android:text="Eliminar cuenta"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:ignore="MissingConstraints"
+                tools:layout_editor_absoluteX="225dp"
+                tools:layout_editor_absoluteY="300dp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 
 </LinearLayout>
