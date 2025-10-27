@@ -12,9 +12,15 @@
             android:id="@+id/nav_gallery"
             android:icon="@drawable/icono_historial"
             android:title="Historial" />
-        <item
+
+            <item
             android:id="@+id/nav_slideshow"
             android:icon="@drawable/icono_logros"
             android:title="Logros" />
+            
+            <item
+            android:id="@+id/nav_ubicacion_oficinas"
+            android:icon="@drawable/ic_location_on"
+            android:title="Oficinas" />
     </group>
 </menu>

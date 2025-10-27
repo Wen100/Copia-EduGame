@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Fragmento de Google Maps -->
+    <fragment
+        android:id="@+id/map_fragment"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Panel de botones de modo de mapa -->
+    <LinearLayout
+        android:id="@+id/map_modo_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="16dp"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <Button
+            android:id="@+id/btn_normal"
+            android:layout_width="76dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#4E3157"
+            android:text="Normal"
+            android:textColor="@android:color/white"
+            android:textSize="9sp" />
+
+        <Button
+            android:id="@+id/btn_satelite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="#4E3157"
+            android:text="Satélite"
+            android:textColor="@android:color/white"
+            android:textSize="9sp" />
+
+        <Button
+            android:id="@+id/btn_hibrido"
+            android:layout_width="74dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="#4E3157"
+            android:text="Híbrido"
+            android:textColor="@android:color/white"
+            android:textSize="9sp" />
+
+        <Button
+            android:id="@+id/btn_terreno"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="#4E3157"
+            android:text="Terreno"
+            android:textColor="@android:color/white"
+            android:textSize="9sp" />
+    </LinearLayout>
+</FrameLayout>
