@@ -105,14 +105,14 @@
                 android:layout_width="267dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
-                android:background="@drawable/dw_relleno_naranja"
+                android:backgroundTint="#FA903A"
                 android:gravity="center"
                 android:paddingVertical="10dp"
                 android:text="Ingresar"
                 android:textColor="#FFFFFF"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                />
+                app:cornerRadius="30dp" />
 
 
             <!-- Opciones secundarias -->

@@ -48,10 +48,10 @@
 
                 <ImageView
                     android:id="@+id/imgCierreSesion"
-                    android:layout_width="197dp"
-                    android:layout_height="212dp"
+                    android:layout_width="185dp"
+                    android:layout_height="200dp"
                     android:scaleType="fitXY"
-                    android:src="@mipmap/ic_launcher" />
+                    android:src="@drawable/cierre_sesion" />
 
             </LinearLayout>
             <TextView
@@ -66,31 +66,29 @@
                 android:gravity="center"
                 android:text="¿Estás Seguro que \ndeseas Cerrar Sesión?"
                 />
+
+
             <Button
                 android:id="@+id/btnCierreSesion"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/dw_relleno_rojo"
-                android:paddingTop="21dp"
-                android:paddingBottom="16dp"
-                android:paddingHorizontal="66dp"
-                android:layout_marginBottom="36dp"
-                android:layout_marginStart="56dp"
-                android:orientation="vertical"
-                    android:textColor="#FFFCFC"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:text="Si, Cerrar Sesion"
-                    />
-
+                android:layout_height="69dp"
+                android:layout_gravity="center"
+                android:backgroundTint="#FB3B3B"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:text="Si, Cerrar Sesion"
+                android:textColor="#FFFCFC"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:cornerRadius="30dp" />
 
             <Button
                 android:id="@+id/btnCancelarCierre"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="126dp"
-                android:layout_marginBottom="86dp"
-                android:background="@drawable/dw_relleno_morado"
+                android:layout_gravity="center"
+                android:backgroundTint="#4E3157"
+                android:gravity="center"
                 android:orientation="vertical"
                 android:paddingHorizontal="36dp"
                 android:paddingTop="21dp"
@@ -98,7 +96,8 @@
                 android:text="Cancelar"
                 android:textColor="#FFFCFC"
                 android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                app:cornerRadius="30dp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
