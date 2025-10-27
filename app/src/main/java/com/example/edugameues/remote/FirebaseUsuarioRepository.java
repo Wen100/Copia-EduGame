@@ -54,4 +54,12 @@ public class FirebaseUsuarioRepository {
                 })
                 .addOnFailureListener(e -> callBack.onResult(false));
     }
+
+    public void eliminarUsuario(String correo, SyncCallBack callBack) {
+        db.collection("usuarios")
+                .document(correo)
+                .delete()
+                .addOnSuccessListener(aVoid -> callBack.onResult(true))
+                .addOnFailureListener(e -> callBack.onResult(false));
+    }
 }

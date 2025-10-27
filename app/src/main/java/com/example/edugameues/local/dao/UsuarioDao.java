@@ -1,6 +1,7 @@
 package com.example.edugameues.local.dao;
 
 import androidx.room.Dao;
+import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
@@ -26,4 +27,10 @@ public interface UsuarioDao {
 
     @Query("DELETE FROM usuarios")
     void deleteAll();
+
+    @Query("SELECT * FROM usuarios WHERE correo = :correo LIMIT 1")
+    UsuarioEntity obtenerPorCorreo(String correo);
+
+    @Delete
+    void eliminar(UsuarioEntity usuario);
 }
