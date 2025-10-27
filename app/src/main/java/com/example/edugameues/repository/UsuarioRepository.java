@@ -46,4 +46,13 @@ public class UsuarioRepository {
             });
         }
     }
+
+    public UsuarioEntity obtenerPorCorreo(String correo) {
+        return usuarioDao.obtenerPorCorreo(correo);
+    }
+
+    public void eliminar(UsuarioEntity usuario) {
+        usuarioDao.eliminar(usuario);
+    }
+
 }
