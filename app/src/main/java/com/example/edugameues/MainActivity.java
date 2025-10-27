@@ -3,7 +3,11 @@ package com.example.edugameues;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Menu;
+import android.content.Intent;
+import android.view.MenuItem;
+import androidx.annotation.NonNull;
 
+import com.example.edugameues.ui.login.CerrarSesionActivity;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
 
@@ -56,7 +60,19 @@ public class MainActivity extends AppCompatActivity {
         getMenuInflater().inflate(R.menu.main, menu);
         return true;
     }
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
 
+        if (id == R.id.action_cerrar_sesion) {
+            // Ir a la pantalla de cerrar sesión
+            Intent intent = new Intent(MainActivity.this, CerrarSesionActivity.class);
+            startActivity(intent);
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
     @Override
     public boolean onSupportNavigateUp() {
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
