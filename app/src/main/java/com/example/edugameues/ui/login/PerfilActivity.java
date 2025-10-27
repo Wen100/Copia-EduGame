@@ -36,7 +36,7 @@ public class PerfilActivity extends AppCompatActivity {
         inicializarVistas();
         cargarDatosUsuario();
 
-        btnEditar.setOnClickListener(v -> editarPerfil());
+        txtNombre.setOnClickListener(v -> editarPerfil());
         btnSincronizar.setOnClickListener(v -> sincronizarDatos());
         btnEliminarCuenta.setOnClickListener(v -> confirmarEliminarCuenta());
     }
@@ -48,7 +48,7 @@ public class PerfilActivity extends AppCompatActivity {
         txtPuntaje = findViewById(R.id.txtPuntaje);
         btnSincronizar = findViewById(R.id.btnSincronizar);
         btnEliminarCuenta = findViewById(R.id.btnEliminarCuenta);
-        btnEditar = findViewById(R.id.btnEditarPerfil);
+        //btnEditar = findViewById(R.id.btnEditarPerfil);
     }
 
     private void cargarDatosUsuario() {
@@ -59,14 +59,14 @@ public class PerfilActivity extends AppCompatActivity {
             finish();
             return;
         }
-
+/*
         usuarioActual = usuarioRepository.obtenerPorCorreo(correo);
 
         if (usuarioActual != null) {
             txtNombre.setText(usuarioActual.nombre);
         } else {
             Toast.makeText(this, "Error al cargar el usuario", Toast.LENGTH_SHORT).show();
-        }
+        }*/
     }
 
     private void editarPerfil() {

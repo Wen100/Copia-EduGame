@@ -1,66 +1,159 @@
 package com.example.edugameues.ui.login;
 
+import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-
 import com.example.edugameues.R;
+import com.example.edugameues.databinding.PantallaPerfilBinding;
+import com.example.edugameues.local.entities.UsuarioEntity;
+import com.example.edugameues.preferences.SessionManager;
+import com.example.edugameues.repository.UsuarioRepository;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link PerfilFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class PerfilFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private PantallaPerfilBinding binding;
+    private SessionManager sessionManager;
+    private UsuarioRepository usuarioRepository;
+    private UsuarioEntity usuarioActual;
+    private TextView txtNombre;
 
     public PerfilFragment() {
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment PerfilFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static PerfilFragment newInstance(String param1, String param2) {
-        PerfilFragment fragment = new PerfilFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    @Nullable
+    @Override
+    public android.view.View onCreateView(@NonNull android.view.LayoutInflater inflater,
+                                          @Nullable android.view.ViewGroup container,
+                                          @Nullable Bundle savedInstanceState) {
+        // Inflar layout usando ViewBinding
+        binding = PantallaPerfilBinding.inflate(inflater, container, false);
+
+        // Inicializar sesión y repositorio con context válido
+        sessionManager = new SessionManager(requireContext());
+        usuarioRepository = new UsuarioRepository(requireContext());
+
+        return binding.getRoot();
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+    public void onViewCreated(@NonNull android.view.View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        // Cargar datos del usuario
+        cargarDatosUsuario();
+
+        // Listeners
+        binding.btnNombre.setOnClickListener(v -> editarPerfil());
+        binding.btnSincronizar.setOnClickListener(v -> sincronizarDatos());
+        binding.btnEliminarCuenta.setOnClickListener(v -> confirmarEliminarCuenta());
+    }
+
+    private void cargarDatosUsuario() {
+        String correo = sessionManager.getUserEmail();
+
+        Log.d("PerfilFragment", "Correo obtenido de sesión: " + correo);
+
+        if (correo == null) {
+            Toast.makeText(getContext(), "No hay sesión activa", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(requireContext(), LoginActivity.class));
+            requireActivity().finish();
+            return;
+        }
+
+        usuarioActual = usuarioRepository.obtenerPorCorreo(correo);
+
+        if (usuarioActual != null) {
+            binding.btnNombre.setText(usuarioActual.nombre);
+            // Aquí puedes asignar logros, progreso y puntaje si quieres mostrar datos reales
+        } else {
+            Toast.makeText(getContext(), "Error al cargar el usuario", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void editarPerfil() {
+        if (usuarioActual == null) return;
+
+        final EditText input = new EditText(requireContext());
+        input.setHint("Nuevo nombre");
+        input.setText(usuarioActual.nombre);
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Editar nombre")
+                .setMessage("Ingrese su nuevo nombre:")
+                .setView(input)
+                .setPositiveButton("Guardar", (dialog, which) -> {
+                    String nuevoNombre = input.getText().toString().trim();
+
+                    if (nuevoNombre.isEmpty()) {
+                        Toast.makeText(getContext(), "El nombre no puede estar vacío", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    // Actualización local
+                    usuarioActual.nombre = nuevoNombre;
+                    usuarioRepository.guardarLocal(usuarioActual);
+                    binding.btnNombre.setText(nuevoNombre);
+
+                    // Actualización remota
+                    usuarioRepository.actualizarEnFirestore(usuarioActual,
+                            () -> Toast.makeText(getContext(), "Nombre actualizado correctamente", Toast.LENGTH_SHORT).show(),
+                            e -> Toast.makeText(getContext(), "Error al actualizar en Firestore: " + e.getMessage(), Toast.LENGTH_SHORT).show()
+                    );
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void sincronizarDatos() {
+        usuarioRepository.sincronizarPendientes();
+        Toast.makeText(getContext(), "Sincronización completada", Toast.LENGTH_SHORT).show();
+    }
+
+    private void confirmarEliminarCuenta() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Eliminar cuenta")
+                .setMessage("¿Seguro que deseas eliminar tu cuenta?")
+                .setPositiveButton("Sí", (dialog, which) -> eliminarCuenta())
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void eliminarCuenta() {
+        if (usuarioActual != null) {
+
+            // Eliminar localmente
+            usuarioRepository.eliminar(usuarioActual);
+            sessionManager.logout();
+
+            // Eliminar en Firestore
+            usuarioRepository.eliminarEnFirestore(usuarioActual,
+                    () -> {
+                        Toast.makeText(getContext(), "Cuenta eliminada correctamente", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(requireContext(), LoginActivity.class));
+                        requireActivity().finish();
+                    },
+                    e -> Toast.makeText(getContext(), "Error al eliminar en Firestore: " + e.getMessage(), Toast.LENGTH_SHORT).show()
+            );
+
+        } else {
+            Toast.makeText(getContext(), "No se encontró el usuario", Toast.LENGTH_SHORT).show();
         }
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.pantalla_perfil, container, false);
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null; // Liberar binding para evitar fugas de memoria
     }
 }

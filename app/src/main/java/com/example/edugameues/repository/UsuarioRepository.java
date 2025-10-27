@@ -1,6 +1,7 @@
 package com.example.edugameues.repository;
 
 import android.content.Context;
+import android.util.Log;
 
 import com.example.edugameues.local.AppDatabase;
 import com.example.edugameues.local.dao.UsuarioDao;
@@ -8,6 +9,7 @@ import com.example.edugameues.local.entities.UsuarioEntity;
 import com.example.edugameues.remote.FirebaseUsuarioRepository;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 public class UsuarioRepository {
 
@@ -21,8 +23,14 @@ public class UsuarioRepository {
     }
 
     public long guardarLocal(UsuarioEntity usuario) {
-        return usuarioDao.insert(usuario);
+        if (usuarioDao.obtenerPorCorreo(usuario.correo) != null) {
+            usuarioDao.update(usuario); // Actualiza el registro existente
+            return 1; // Devuelve 1 para indicar éxito
+        } else {
+            return usuarioDao.insert(usuario); // Inserta si no existe
+        }
     }
+
 
     public UsuarioEntity login(String correo, String password) {
         UsuarioEntity user = usuarioDao.findByCorreo(correo);
@@ -47,12 +55,24 @@ public class UsuarioRepository {
         }
     }
 
+
+
     public UsuarioEntity obtenerPorCorreo(String correo) {
-        return usuarioDao.obtenerPorCorreo(correo);
+        UsuarioEntity usuario = usuarioDao.obtenerPorCorreo(correo);
+        Log.d("UsuarioRepository", "Buscando usuario con correo: " + correo + " -> " + usuario);
+        return usuario;
     }
+
 
     public void eliminar(UsuarioEntity usuario) {
         usuarioDao.eliminar(usuario);
     }
 
+    public void actualizarEnFirestore(UsuarioEntity usuario, Runnable onSuccess, Consumer<Exception> onError) {
+        remoteRepo.actualizarUsuario(usuario, onSuccess, onError);
+    }
+
+    public void eliminarEnFirestore(UsuarioEntity usuario, Runnable onSuccess, Consumer<Exception> onError) {
+        remoteRepo.eliminarUsuario(usuario, onSuccess, onError);
+    }
 }
