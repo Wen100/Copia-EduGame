@@ -30,15 +30,18 @@
         </activity>
         <activity
             android:name=".ui.login.LoginActivity"
+            android:theme="@style/Theme.EduGameUES.NoActionBar"
             android:exported="false" />
         <activity
             android:name=".ui.login.RegisterActivity"
+            android:theme="@style/Theme.EduGameUES.NoActionBar"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true" />
         <activity
             android:name=".ui.login.CerrarSesionActivity"
+            android:theme="@style/Theme.EduGameUES.NoActionBar"
             android:exported="false" />
 
     </application>
