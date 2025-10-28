@@ -25,5 +25,5 @@
         app:itemIconTint="@color/white"
         app:itemTextColor="@color/white"
         app:menu="@menu/activity_main_drawer"
-        android:layout_marginTop="100dp"/>
+        android:layout_marginTop="90dp"/>
 </androidx.drawerlayout.widget.DrawerLayout>

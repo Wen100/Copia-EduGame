@@ -23,7 +23,7 @@
             <LinearLayout
                 android:id="@+id/encBienvenido"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="80dp"
                 android:layout_marginBottom="75dp"
                 android:background="#4E3157"
                 android:gravity="center_horizontal"
@@ -38,7 +38,8 @@
                     android:text="¡BIENVENIDO!"
                     android:textColor="#FFFFFF"
                     android:textSize="24sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:layout_marginTop="10dp"/>
 
             </LinearLayout>
 
