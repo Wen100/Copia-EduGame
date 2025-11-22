@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- Título -->
+    <TextView
+        android:id="@+id/lblRankingTitulo"
+        android:layout_width="411dp"
+        android:layout_height="72dp"
+        android:background="#4A2B5F"
+        android:gravity="center"
+        android:text="Ranking"
+        android:textColor="@android:color/white"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        tools:ignore="MissingConstraints" />
+    <!-- TOP 3 -->
+
+    <!-- LISTA DINÁMICA (puestos 4 en adelante) -->
+
+    <LinearLayout
+        android:id="@+id/lblTop3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingTop="20dp"
+        tools:layout_editor_absoluteX="0dp"
+        tools:layout_editor_absoluteY="98dp"
+        tools:ignore="MissingConstraints">
+        <!-- 2do Lugar -->
+        <LinearLayout
+            android:id="@+id/top2"
+            android:layout_width="90dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:background="@drawable/dw_contorno_naranja"
+            android:padding="6dp">
+
+            <TextView
+                android:id="@+id/tvPos2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2"
+                android:textColor="#4A2B5F"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/img2"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/icono_perfil" />
+
+            <TextView
+                android:id="@+id/tvNombre2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Marta"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPuntos2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="7200"
+                android:textSize="14sp" />
+        </LinearLayout>
+        <!-- 1er lugar -->
+        <LinearLayout
+            android:id="@+id/top1"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:background="@drawable/dw_contorno_naranja"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <ImageView
+                android:id="@+id/corona"
+                android:layout_width="60dp"
+                android:layout_height="40dp"
+                android:layout_marginBottom="4dp"
+                android:src="@drawable/corona" />
+
+            <ImageView
+                android:id="@+id/img1"
+                android:layout_width="55dp"
+                android:layout_height="55dp"
+                android:src="@drawable/icono_perfil" />
+
+            <TextView
+                android:id="@+id/tvNombre1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Alberto"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPuntos1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="8500"
+                android:textSize="14sp" />
+        </LinearLayout>
+        <!-- 3er lugar -->
+        <LinearLayout
+            android:id="@+id/top3"
+            android:layout_width="90dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:background="@drawable/dw_contorno_naranja"
+            android:padding="6dp">
+
+            <TextView
+                android:id="@+id/tvPos3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3"
+                android:textColor="#4A2B5F"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/img3"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/icono_perfil" />
+
+            <TextView
+                android:id="@+id/tvNombre3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Carlos"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPuntos3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="5600"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Botón Inicio -->
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvRanking"
+        android:layout_width="401dp"
+        android:layout_height="310dp"
+        android:paddingHorizontal="12dp"
+        tools:layout_editor_absoluteX="5dp"
+        tools:layout_editor_absoluteY="298dp"
+        tools:ignore="MissingConstraints" />
+
+    <Button
+        android:id="@+id/btnInicio"
+        android:layout_width="200dp"
+        android:layout_height="54dp"
+        android:backgroundTint="#FF9E42"
+        android:text="Inicio"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:cornerRadius="40dp"
+        tools:layout_editor_absoluteX="105dp"
+        tools:layout_editor_absoluteY="615dp"
+        tools:ignore="MissingConstraints" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
