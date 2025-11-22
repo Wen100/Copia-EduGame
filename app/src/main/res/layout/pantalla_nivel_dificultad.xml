@@ -56,18 +56,16 @@
                     android:src="@mipmap/ic_launcher"
                     android:scaleType="fitXY"
                     />
-                <EditText
-                    android:inputType="text"
-                    android:hint="Facil"
-                    android:background="@null"
+                <TextView
                     android:id="@+id/lblFacil"
-                    android:textColor="#4F3257"
-                    android:textSize="24sp"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:paddingVertical="60dp"
-                    />
+                    android:singleLine="false"
+                    android:text="Facil"
+                    android:textColor="#4F3257"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/grpIntermedio"
@@ -88,18 +86,16 @@
                     android:src="@mipmap/ic_launcher"
                     android:scaleType="fitXY"
                     />
-                <EditText
-                    android:inputType="text"
-                    android:hint="Intermedio"
-                    android:background="@null"
+                <TextView
                     android:id="@+id/lblIntermedio"
-                    android:textColor="#4F3257"
-                    android:textSize="24sp"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:paddingVertical="60dp"
-                    />
+                    android:singleLine="false"
+                    android:text="Intermedio"
+                    android:textColor="#4F3257"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/grpDificil"
@@ -120,18 +116,16 @@
                     android:src="@mipmap/ic_launcher"
                     android:scaleType="fitXY"
                     />
-                <EditText
-                    android:inputType="text"
-                    android:hint="Difícil"
-                    android:background="@null"
+                <TextView
                     android:id="@+id/lblDificil"
-                    android:textColor="#4F3257"
-                    android:textSize="24sp"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:paddingVertical="60dp"
-                    />
+                    android:singleLine="false"
+                    android:text="Dificil"
+                    android:textColor="#4F3257"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

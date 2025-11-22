@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:id="@+id/rvf39k7ohsb"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="#FFFFFF">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/linearLayout"
+            android:layout_width="match_parent"
+            android:layout_height="729dp"
+            tools:layout_editor_absoluteY="1dp">
+
+            <LinearLayout
+                android:id="@+id/encDificultad"
+                android:layout_width="411dp"
+                android:layout_height="wrap_content"
+                android:background="#4E3157"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="17dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:id="@+id/lblDificultad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Selección Modo de Juego"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/grpQuiz"
+                android:layout_width="371dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/dw_contorno_naranja"
+                android:elevation="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                tools:layout_editor_absoluteX="18dp"
+                tools:layout_editor_absoluteY="160dp">
+
+                <ImageView
+                    android:id="@+id/imagenQuiz"
+                    android:layout_width="wrap_content"
+                    android:layout_height="64dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/img_quiz" />
+
+                <TextView
+                    android:id="@+id/lblQuiz"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="60dp"
+                    android:singleLine="false"
+                    android:text="Quiz"
+                    android:textColor="#4F3257"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/grpAprendizaje"
+                android:layout_width="371dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/dw_contorno_naranja"
+                android:elevation="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                tools:layout_editor_absoluteX="18dp"
+                tools:layout_editor_absoluteY="396dp">
+
+                <ImageView
+                    android:id="@+id/imagenAprendizaje"
+                    android:layout_width="wrap_content"
+                    android:layout_height="64dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/img_aprendizaje" />
+
+                <TextView
+                    android:id="@+id/lblAprendizaje"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="60dp"
+                    android:singleLine="false"
+                    android:text="Aprendizaje"
+                    android:textColor="#4F3257"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</LinearLayout>
