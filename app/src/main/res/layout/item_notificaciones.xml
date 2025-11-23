@@ -14,10 +14,6 @@
         android:layout_height="144dp"
         android:background="@drawable/dw_contorno_naranja"
         android:paddingHorizontal="16dp">
-        <!-- Noticia -->
-
-        <!-- Puntos -->
-
         <TextView
             android:id="@+id/txtTitulo"
             android:layout_width="309dp"
