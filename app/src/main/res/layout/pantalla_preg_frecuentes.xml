@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <!-- Barra superior -->
+    <TextView
+        android:id="@+id/tvTituloPregFrecuentes"
+        android:layout_width="415dp"
+        android:layout_height="83dp"
+        android:background="#4A2B5F"
+        android:gravity="center"
+        android:text="Preguntas Frecuentes"
+        android:textColor="@android:color/white"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <!-- ¿Como jugar un quiz? -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="144dp"
+        android:background="@drawable/dw_contorno_naranja"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:layout_editor_absoluteY="91dp"
+        tools:ignore="MissingConstraints">
+        <TextView
+            android:id="@+id/txtPreg1"
+            android:layout_width="384dp"
+            android:layout_height="55dp"
+            android:layout_alignParentTop="true"
+            android:layout_marginLeft="1dp"
+            android:layout_marginTop="43dp"
+            android:text="¿Como jugar un Quiz?"
+            android:textAlignment="center"
+            android:textColor="#4E3157"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+    <!-- ¿Como recuperar mi contraseña? -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="144dp"
+        android:background="@drawable/dw_contorno_naranja"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteY="250dp">
+
+        <TextView
+            android:id="@+id/txtPreg2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_marginLeft="1dp"
+            android:layout_marginTop="32dp"
+            android:text="¿Como recuperar mi contraseña?"
+            android:textAlignment="center"
+            android:textColor="#4E3157"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+    <!-- ¿Como ganar logros? -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="144dp"
+        android:background="@drawable/dw_contorno_naranja"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteY="414dp">
+
+        <TextView
+            android:id="@+id/txtPreg3"
+            android:layout_width="379dp"
+            android:layout_height="51dp"
+            android:layout_alignParentTop="true"
+            android:layout_marginLeft="1dp"
+            android:layout_marginTop="43dp"
+            android:text="¿Como ganar logros?"
+            android:textAlignment="center"
+            android:textColor="#4E3157"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+    <!-- ¿Necesito internet para usar todas las funciones? -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="144dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/dw_contorno_naranja"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:ignore="MissingConstraints">
+
+        <TextView
+            android:id="@+id/txtPreg4"
+            android:layout_width="wrap_content"
+            android:layout_height="87dp"
+            android:layout_alignParentTop="true"
+            android:layout_marginLeft="1dp"
+            android:layout_marginTop="29dp"
+            android:text="¿Necesito internet para usar todas las funciones?"
+            android:textAlignment="center"
+            android:textColor="#4E3157"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+    <!-- BARRA SUPERIOR -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="421dp"
+        android:layout_height="74dp"
+        android:background="#4A2B5F"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <!-- Configuración -->
+    <TextView
+        android:id="@+id/tvTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Configuración"
+        android:textColor="#4A2B5F"
+        android:textSize="40sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="30dp" />
+
+    <LinearLayout
+        android:id="@+id/listaConfig"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:layout_marginTop="35dp"
+        app:layout_constraintTop_toBottomOf="@id/tvTitulo">
+        <!-- Notificaciones -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="52dp"
+                android:layout_height="42dp"
+                android:src="@drawable/campana"
+                app:tint="#4A2B5F" />
+
+            <TextView
+                android:id="@+id/lblNotificaciones"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:text="Notificaciones"
+                android:textColor="#4A2B5F"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <Switch
+                android:id="@+id/switchNotificaciones"
+                android:layout_width="132dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="end"
+                android:layout_weight="1"
+                android:thumbTint="#FF9E42" />
+        </LinearLayout>
+        <!-- Privacidad -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="52dp"
+                android:layout_height="42dp"
+                android:src="@drawable/candado"
+                app:tint="#4A2B5F" />
+
+            <TextView
+                android:id="@+id/lblPrivacidad"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:text="Privacidad"
+                android:textColor="#4A2B5F"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+        <!-- Cambiar contraseña -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="52dp"
+                android:layout_height="42dp"
+                android:src="@drawable/lapiz"
+                app:tint="#4A2B5F" />
+
+            <TextView
+                android:id="@+id/lblCambiarPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:text="Cambiar contraseña"
+                android:textColor="#4A2B5F"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+        <!-- Acerca de -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="52dp"
+                android:layout_height="42dp"
+                android:src="@drawable/acerda_de"
+                app:tint="#4A2B5F" />
+
+            <TextView
+                android:id="@+id/lblAcercaDe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:text="Acerca de"
+                android:textColor="#4A2B5F"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+        <!-- Acerca de -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="52dp"
+                android:layout_height="42dp"
+                android:src="@drawable/pregunta"
+                app:tint="#4A2B5F" />
+
+            <TextView
+                android:id="@+id/lblPregFrec"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:text="Preguntas frecuentes"
+                android:textColor="#4A2B5F"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
